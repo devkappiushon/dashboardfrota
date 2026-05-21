@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Pencil } from "lucide-react";
 import { getVehicle, updateCompliance } from "./api";
 import { useAuth } from "@/features/auth/useAuth";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { StatusBadge } from "./VehicleStatusBadges";
 import { CheckbitsHistory } from "@/features/checkbits/CheckbitsHistory";
+import { VehicleMaintenancePanel } from "@/features/maintenance/VehicleMaintenancePanel";
 import { formatBRL, formatNumber } from "@/lib/utils";
 import { useToast } from "@/components/ui/toaster";
 
@@ -57,7 +58,17 @@ export function VehicleDetailPage() {
               {[vehicle.modelo, vehicle.versao].filter(Boolean).join(" · ")}
             </p>
           </div>
-          <StatusBadge status={vehicle.status} />
+          <div className="flex items-center gap-3">
+            <StatusBadge status={vehicle.status} />
+            {isAdmin && (
+              <Button variant="outline" size="sm" asChild>
+                <Link to={`/veiculos/${vehicle.id}/editar`}>
+                  <Pencil className="h-4 w-4" />
+                  Editar
+                </Link>
+              </Button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -147,18 +158,7 @@ export function VehicleDetailPage() {
         </TabsContent>
 
         <TabsContent value="manutencao">
-          <Card>
-            <CardHeader>
-              <CardTitle>Plano de manutenção</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-fluid-sm text-muted-foreground">
-                Esta tela receberá o cronograma de revisões nas próximas iterações (intervalo, próximo
-                serviço, histórico). Por enquanto, marque na aba <strong>Conformidade</strong> se o veículo
-                possui plano definido.
-              </p>
-            </CardContent>
-          </Card>
+          <VehicleMaintenancePanel vehicleId={vehicle.id} />
         </TabsContent>
 
         <TabsContent value="checkbits">

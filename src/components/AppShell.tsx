@@ -1,15 +1,34 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { Truck, LayoutDashboard, ClipboardCheck, Settings, LogOut } from "lucide-react";
+import {
+  Truck,
+  LayoutDashboard,
+  ClipboardCheck,
+  Settings,
+  LogOut,
+  Wrench,
+  Fuel,
+  Radio,
+  FileBarChart,
+} from "lucide-react";
 import { useAuth } from "@/features/auth/useAuth";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
-type NavItem = { to: string; label: string; icon: React.ComponentType<{ className?: string }>; end?: boolean };
+type NavItem = {
+  to: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  end?: boolean;
+};
 
 const NAV: NavItem[] = [
   { to: "/", label: "Início", icon: LayoutDashboard, end: true },
   { to: "/veiculos", label: "Frota", icon: Truck },
+  { to: "/manutencao", label: "Manutenção", icon: Wrench },
   { to: "/checkbits", label: "Checkbits", icon: ClipboardCheck },
+  { to: "/combustivel", label: "Combustível", icon: Fuel },
+  { to: "/telemetria", label: "Telemetria", icon: Radio },
+  { to: "/relatorios", label: "Relatórios", icon: FileBarChart },
   { to: "/config", label: "Configurações", icon: Settings },
 ];
 

@@ -1,5 +1,7 @@
 import * as React from "react";
+import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
+import { History } from "lucide-react";
 import { ensureTodayRuns } from "./api";
 import { isCheckbitsDay, formatDateBR, todayISO } from "@/lib/date";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -23,12 +25,20 @@ export function CheckbitsTodayPage() {
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="font-display text-fluid-2xl font-bold">Checkbits — {formatDateBR(today)}</h1>
-        <p className="text-fluid-sm text-muted-foreground">
-          Checklist de integridade do veículo. Rodada padrão: <strong>terça</strong> e{" "}
-          <strong>quinta</strong>.
-        </p>
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="font-display text-fluid-2xl font-bold">Checkbits — {formatDateBR(today)}</h1>
+          <p className="text-fluid-sm text-muted-foreground">
+            Checklist de integridade do veículo. Rodada padrão: <strong>terça</strong> e{" "}
+            <strong>quinta</strong>.
+          </p>
+        </div>
+        <Button variant="outline" asChild>
+          <Link to="/checkbits/historico">
+            <History className="h-4 w-4" />
+            Ver histórico
+          </Link>
+        </Button>
       </header>
 
       {!isToday && (

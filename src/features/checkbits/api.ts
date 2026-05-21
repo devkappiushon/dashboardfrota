@@ -56,6 +56,28 @@ export async function listTodayRuns(): Promise<RunWithVehicle[]> {
   return (data ?? []) as RunWithVehicle[];
 }
 
+export async function listAllRuns(filters: {
+  vehicleId?: string;
+  from?: string;
+  to?: string;
+  status?: "pending" | "ok" | "issue";
+  limit?: number;
+}): Promise<RunWithVehicle[]> {
+  let q = supabase
+    .from("checkbits_runs")
+    .select("*, vehicle:vehicles(placa, modelo, versao)")
+    .order("run_date", { ascending: false })
+    .order("vehicle_id");
+  if (filters.vehicleId) q = q.eq("vehicle_id", filters.vehicleId);
+  if (filters.from) q = q.gte("run_date", filters.from);
+  if (filters.to) q = q.lte("run_date", filters.to);
+  if (filters.status) q = q.eq("status", filters.status);
+  q = q.limit(filters.limit ?? 200);
+  const { data, error } = await q;
+  if (error) throw error;
+  return (data ?? []) as RunWithVehicle[];
+}
+
 export async function listRunsByVehicle(vehicleId: string, limit = 20): Promise<CheckbitsRun[]> {
   const { data, error } = await supabase
     .from("checkbits_runs")

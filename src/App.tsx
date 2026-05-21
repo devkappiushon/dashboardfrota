@@ -19,6 +19,23 @@ const VehicleForm = lazy(() =>
 const CheckbitsTodayPage = lazy(() =>
   import("@/features/checkbits/CheckbitsTodayPage").then((m) => ({ default: m.CheckbitsTodayPage })),
 );
+const CheckbitsHistoryPage = lazy(() =>
+  import("@/features/checkbits/CheckbitsHistoryPage").then((m) => ({
+    default: m.CheckbitsHistoryPage,
+  })),
+);
+const MaintenancePage = lazy(() =>
+  import("@/features/maintenance/MaintenancePage").then((m) => ({ default: m.MaintenancePage })),
+);
+const FuelPage = lazy(() =>
+  import("@/features/fuel/FuelPage").then((m) => ({ default: m.FuelPage })),
+);
+const TelemetryPage = lazy(() =>
+  import("@/features/telemetry/TelemetryPage").then((m) => ({ default: m.TelemetryPage })),
+);
+const ReportsPage = lazy(() =>
+  import("@/features/reports/ReportsPage").then((m) => ({ default: m.ReportsPage })),
+);
 const SettingsPage = lazy(() =>
   import("@/features/settings/SettingsPage").then((m) => ({ default: m.SettingsPage })),
 );
@@ -28,6 +45,10 @@ const Fallback = () => (
     Carregando…
   </div>
 );
+
+function Page({ children }: { children: React.ReactNode }) {
+  return <Suspense fallback={<Fallback />}>{children}</Suspense>;
+}
 
 export default function App() {
   return (
@@ -40,54 +61,18 @@ export default function App() {
           </ProtectedRoute>
         }
       >
-        <Route
-          path="/"
-          element={
-            <Suspense fallback={<Fallback />}>
-              <DashboardHomePage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/veiculos"
-          element={
-            <Suspense fallback={<Fallback />}>
-              <VehiclesListPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/veiculos/novo"
-          element={
-            <Suspense fallback={<Fallback />}>
-              <VehicleForm />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/veiculos/:id"
-          element={
-            <Suspense fallback={<Fallback />}>
-              <VehicleDetailPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/checkbits"
-          element={
-            <Suspense fallback={<Fallback />}>
-              <CheckbitsTodayPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/config"
-          element={
-            <Suspense fallback={<Fallback />}>
-              <SettingsPage />
-            </Suspense>
-          }
-        />
+        <Route path="/" element={<Page><DashboardHomePage /></Page>} />
+        <Route path="/veiculos" element={<Page><VehiclesListPage /></Page>} />
+        <Route path="/veiculos/novo" element={<Page><VehicleForm /></Page>} />
+        <Route path="/veiculos/:id" element={<Page><VehicleDetailPage /></Page>} />
+        <Route path="/veiculos/:id/editar" element={<Page><VehicleForm /></Page>} />
+        <Route path="/manutencao" element={<Page><MaintenancePage /></Page>} />
+        <Route path="/checkbits" element={<Page><CheckbitsTodayPage /></Page>} />
+        <Route path="/checkbits/historico" element={<Page><CheckbitsHistoryPage /></Page>} />
+        <Route path="/combustivel" element={<Page><FuelPage /></Page>} />
+        <Route path="/telemetria" element={<Page><TelemetryPage /></Page>} />
+        <Route path="/relatorios" element={<Page><ReportsPage /></Page>} />
+        <Route path="/config" element={<Page><SettingsPage /></Page>} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
